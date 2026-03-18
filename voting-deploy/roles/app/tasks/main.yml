@@ -1,0 +1,15 @@
+- name: Pull image 
+  community.docker.docker_image:
+    name: "{{ app_image }}"
+    tag: "{{ app_tag }}"
+    source: pull
+    force_source: yes
+ 
+- name: run container
+  community.docker.docker_container:
+    name: "{{ app_container_name }}"
+    image: "{{ app_image }}:{{ app_tag }}"
+    state: started
+    restart_policy: always
+    ports:
+      - "{{ app_container_port }}:{{ app_container_port }}"

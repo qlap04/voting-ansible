@@ -1,0 +1,8 @@
+- name: Deploy Voting App
+  hosts: voting_servers
+  become: true
+  roles:
+    - docker
+    - app
+    - nginx
+ 

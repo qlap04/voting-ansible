@@ -1,0 +1,32 @@
+- name: install Nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+ 
+- name: delete default site
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload Nginx
+ 
+- name: Deploy Nginx config
+  template:
+    src: voting.conf.j2
+    dest: /etc/nginx/sites-available/voting.conf
+    mode: '0644'
+  notify: Reload Nginx
+ 
+- name: Enable site
+  file:
+    src: /etc/nginx/sites-available/voting.conf
+    dest: /etc/nginx/sites-enabled/voting.conf
+    state: link
+  notify: Reload Nginx
+ 
+- name: enable Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+ 

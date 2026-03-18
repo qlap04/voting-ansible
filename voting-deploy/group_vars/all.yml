@@ -1,0 +1,9 @@
+app_image: "kaise2004/voting"
+app_tag: "v1"
+app_container_name: "voting-app"
+app_container_port: 3000
+ 
+nginx_listen_port: 80
+nginx_server_name: "172.16.7.126"
+nginx_proxy_pass: "http://127.0.0.1:{{ app_container_port }}"
+ 
